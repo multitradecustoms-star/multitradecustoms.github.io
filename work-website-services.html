@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website Design &amp; Digital Services | MTCS Inc – God’s Estate</title>
+<meta name="description" content="MTCS builds websites for local businesses — cleanups and full multi-page setups, built the same way as multitradecustoms.com.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&display=swap">
+<style>
+
+/* MTCS Inc - God's Estate | Main site stylesheet
+   Brand colors: navy #14224a, gold #c8901a / #f0c04a, wood #b87a30
+   Edit the variables in :root to change colors site-wide.
+   Supports light and dark mode. */
+
+:root{--bg:#f4f6fa;--surf:#fff;--ink:#101a36;--mute:#4a5575;--navy:#14224a;--gold:#c8901a;--goldl:#f0c04a;--wood:#b87a30;--line:#d5dae6;--on-navy:#f4f6fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1330;--surf:#14224a;--ink:#f4f6fa;--mute:#b4bdd6;--line:#2b3b6e;--gold:#f0c04a}}
+:root[data-theme="dark"]{--bg:#0b1330;--surf:#14224a;--ink:#f4f6fa;--mute:#b4bdd6;--line:#2b3b6e;--gold:#f0c04a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,9vw,5rem)}h2{font-size:clamp(1.9rem,5vw,2.8rem)}h3{font-size:1.4rem}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1040px;margin:0 auto}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);text-decoration:none}
+.logo b{color:var(--gold)}
+nav a.btn{padding:8px 16px;font-size:.95rem}
+.btn{display:inline-block;background:linear-gradient(#f0c04a,#c8901a);color:#14224a;font-weight:600;padding:14px 26px;border-radius:6px;text-decoration:none;border:0;font:600 1rem Barlow,sans-serif;cursor:pointer}
+.btn.ghost{background:none;border:2px solid var(--gold);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+.hero{background:var(--navy);color:var(--on-navy);padding:48px 0 64px;border-bottom:6px solid var(--gold)}
+.hero p{max-width:560px;font-size:1.15rem;color:#cdd5ea}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero h1 span{display:block;color:#d9dfec}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--gold);padding:18px 20px;border-radius:4px}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.card.t{border-left-color:var(--wood)}
+.lead{color:var(--mute);max-width:600px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surf);border:1px solid var(--line);padding:16px 18px 16px 64px;position:relative;border-radius:4px}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--goldl);display:grid;place-items:center;font:800 1.2rem "Barlow Condensed"}
+.navy{background:var(--navy);color:var(--on-navy)}
+.navy .lead,.navy .card p{color:#cdd5ea}
+.navy .card{background:#1b2e63;border-color:#2b3b6e;border-left-color:var(--goldl)}
+form{display:grid;gap:12px;max-width:520px}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:5px;background:var(--surf);color:var(--ink);font:inherit}
+#ok{display:none;padding:14px;border-left:5px solid #2e9d5b;background:var(--surf)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px}
+.tabs button{flex:0 0 auto;padding:10px 16px;border:2px solid var(--gold);background:none;color:var(--ink);border-radius:5px;font:600 .95rem Barlow;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#14224a}
+.panel{display:none}.panel.on{display:block}
+.bcard{width:min(350px,100%);aspect-ratio:3.5/2;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.bc-f{background:linear-gradient(135deg,#14224a,#0b1330);color:#f4f6fa;border:2px solid #f0c04a}
+.bc-b{background:linear-gradient(135deg,#eceff5,#c9d0de);color:#14224a}
+.bcard .n{font:800 1.5rem "Barlow Condensed"}.bcard small{display:block;line-height:1.5}
+.hanger{width:min(230px,100%);background:#14224a;color:#f4f6fa;border:3px solid #f0c04a;border-radius:10px 10px 0 0;padding:16px 14px 20px;text-align:center;position:relative;margin:14px 0}
+.hanger:before{content:"";position:absolute;top:-3px;left:50%;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--bg);border:3px solid #f0c04a;top:-28px}
+.hanger h3{margin-top:30px;color:#f0c04a}.hanger ul{list-style:none;padding:0;margin:8px 0;font-size:.9rem}
+.hanger .off{background:#f0c04a;color:#14224a;font-weight:800;padding:6px;border-radius:4px}
+.poster{width:min(320px,100%);height:auto;border:3px solid var(--gold);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.hrow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.ad{border:1px solid var(--line);background:var(--surf);padding:16px 18px;margin-bottom:12px;border-radius:4px}
+.ad h3{margin-bottom:.2em}.ad p{margin:.2em 0;color:var(--mute)}.ad b{color:var(--ink)}
+.flow{display:flex;flex-direction:column;gap:8px}
+.flow div{background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--goldl);padding:12px 14px;border-radius:4px}
+.flow div:before{content:"Trigger: ";font-weight:600;color:var(--gold)}
+footer{padding:28px 20px;text-align:center;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+h1,h2{font-family:"Sedgwick Ave Display","Permanent Marker",Impact,cursive;font-weight:400;letter-spacing:.02em;line-height:1.1}
+.navlogo{height:48px;width:auto;display:block;flex:none}
+nav{gap:8px;padding-left:16px;padding-right:16px}
+nav>div{gap:10px!important}
+nav a.btn{padding:8px 12px;white-space:nowrap}
+.logo{font-size:1.3rem;white-space:nowrap}
+.gtitle{display:block;width:min(560px,100%);height:auto;margin:0 0 18px;border-radius:8px}
+
+.legal{max-width:760px;margin:0 auto;padding:36px 20px 20px}
+.legal h1{font-size:clamp(2rem,7vw,3rem);margin-bottom:.2em}
+.legal h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.5rem;color:var(--gold);margin:1.6em 0 .3em;letter-spacing:.01em}
+.legal p,.legal li{color:var(--ink);line-height:1.65}.legal li{margin:.25em 0}
+.legal .meta{color:var(--mute);font-size:.92rem}
+.note{background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--gold);padding:14px 16px;border-radius:4px;margin:18px 0}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.tc{background:var(--surf);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:4px;padding:16px 18px}
+.tc h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.35rem;margin:0 0 .25em}
+.tc p{color:var(--mute);font-size:.95rem;margin:.2em 0}
+.tc ul{margin:.4em 0 .6em;padding-left:1.1em;font-size:.93rem}
+.lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lk a{border:2px solid var(--gold);border-radius:5px;padding:6px 12px;font-weight:600;font-size:.9rem;text-decoration:none}
+.foot a{margin:0 8px;white-space:nowrap}
+
+
+
+.media{display:block;width:min(520px,100%);height:auto;margin:0 auto;border:3px solid var(--gold);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.35);background:#0b1330}
+.fig{text-align:center}.fig button{margin-top:10px;background:none;border:2px solid var(--gold);color:var(--ink);border-radius:5px;padding:6px 14px;font:600 .9rem Barlow,sans-serif;cursor:pointer}
+.fig button:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:26px 0 6px;flex-wrap:wrap}.pn a{font-weight:600}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:18px}
+.gg a{display:block;background:var(--surf);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.gg img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.gg span{display:block;padding:8px 10px;font:800 1.05rem "Barlow Condensed",sans-serif}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+
+.pkgbtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pkgbtns a{display:block;text-align:center;background:linear-gradient(#f0c04a,#c8901a);color:#14224a;font-weight:700;padding:11px 14px;border-radius:6px;text-decoration:none;font-size:.98rem}
+.pkgbtns a.dep{background:none;border:2px solid var(--gold);color:var(--ink);font-weight:600}
+.depnote{border-left-color:#b3261e}
+</style></head><body>
+<nav><a class="logo" href="index.html">MTCS <b>INC</b></a><div style="display:flex;gap:12px;align-items:center"><a href="about.html" style="font-weight:600">About</a><a href="store.html" style="font-weight:600">Shop</a><a class="btn" href="index.html#quote">Free quote</a></div></nav>
+<header class="hero"><div class="wrap" style="max-width:760px">
+<p class="meta" style="color:#cdd5ea"><a href="index.html">&larr; Back to services</a></p>
+<h1>Website Design &amp; Digital Services</h1>
+<p>Your business does great work. If customers can't find you on Google, it doesn't matter. Multi Trade Custom Services now builds websites for local businesses — Bronx &amp; Westchester first — the same way we built our own.</p>
+</div></header>
+<main class="legal" style="max-width:760px">
+<div class="note"><strong>See the proof first:</strong> you are looking at it. This site — multitradecustoms.com — was designed, built, and is run by MTCS. Most websites stop at one to three pages. Ours is a real multi-page build, every service on its own page, built through our GitHub process. That's the difference between a placeholder and a website, and it's what we build for you.</div>
+<h2>What we do</h2>
+<div class="tg">
+<div class="tc"><h3>Simple Site — $500</h3><p>For owners who want something simple to start.</p><ul><li>A clean 1–3 page website</li><li>Who you are, what you do, how to reach you</li><li>Live, findable, and yours</li></ul><div class="pkgbtns"><a href="https://buy.stripe.com/5kQ8wO6303I41O781E33W11">Pay in full — $500</a><a class="dep" href="https://buy.stripe.com/00wbJ077492oboHchU33W14">Reserve with deposit — $200 (40%)</a></div></div>
+<div class="tc"><h3>Cleanup / Pre-Setup — $1,000</h3><p>For businesses that already have something out there that isn't working.</p><ul><li>Facebook-only presence set up right</li><li>Google Business Profile polished</li><li>Fix and organize what's already live</li><li>Pre-setup work ahead of a full build</li></ul><div class="pkgbtns"><a href="https://buy.stripe.com/5kQdR83US1zW50j6XA33W12">Pay in full — $1,000</a><a class="dep" href="https://buy.stripe.com/6oU0b4YWceAdwP5Tw33W15">Reserve with deposit — $400 (40%)</a></div></div>
+<div class="tc"><h3>Full Setup — $1,500</h3><p>A complete website, built and deployed from scratch — the way this site is built.</p><ul><li>Multi-page build: services, photos, hours, reviews</li><li>Mobile-friendly and Google-ready</li><li>Tap-to-call and booking / request buttons</li><li>Links to your socials so everything feeds each other</li><li>Full handover at completion: the domain in your name, the site files transferred to you, accounts under your email, and a one-page handover sheet</li></ul><div class="pkgbtns"><a href="https://buy.stripe.com/6oU4gy630bawdwPchU33W13">Pay in full — $1,500</a><a class="dep" href="https://buy.stripe.com/cNidR82Q0diEcsL95I33W16">Reserve with deposit — $600 (40%)</a></div></div>
+</div>
+<div class="note depnote"><strong>How the deposit works:</strong> reserve your build with 40% down — $200 on the Simple Site, $400 on Cleanup / Pre-Setup, $600 on Full Setup — and the balance is due when your site is complete. <strong>All deposits are final.</strong> Your deposit holds your slot and starts the work, so it is not refundable. Prefer to pay in full up front? Every package has that option too. After your site is complete and handed over to you, ongoing upkeep and updates are available as an optional monthly maintenance management plan — your choice, billed separately.</div>
+<div class="note"><strong>Thinking about funding one day?</strong> When a small business goes to a bank or a lender, they look for an established web presence — a real website is part of looking funding-ready. It doesn't guarantee anything, but no website at all reads as "not established yet." We know, because we've been through the funding process ourselves.</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Free mock-up first.</strong> We show you what your homepage could look like before you spend a dollar.</li>
+<li><strong>You pick the tier.</strong> Cleanup of what you have, or a full build from scratch.</li>
+<li><strong>We build it like we built ours</strong> — real pages, your services, your photos, your number one tap away.</li>
+<li><strong>You go live on Google.</strong> Customers searching "near me" finally find you.</li>
+</ol>
+<div class="cta"><a class="btn" href="index.html#quote">Get a free quote</a><a class="btn ghost" style="color:var(--ink)" href="tel:+18444126827">Call (844) 412-6827</a></div>
+<p class="meta">Prices set by MTCS, December 2026. Website services are the newest MTCS trade — "Every trade. One call." now includes getting your business found online.</p>
+</main>
+<footer class="foot"><a href="affiliate-disclosure.html">Affiliate Disclosure</a><a href="privacy-policy.html">Privacy Policy</a><a href="recommended-tools.html">Recommended Tools</a><a href="store-policies.html">Store Policies</a><a href="gallery.html">Gallery</a><br>© 2026 MTCS Inc – God’s Estate. Certified &amp; Trained — Home Depot Path to Pro Skills Program.</footer>
+</body></html>
