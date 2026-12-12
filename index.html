@@ -83,7 +83,7 @@
     padding:4px; border-radius:21px; background-image:var(--gold-metal);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(70,42,0,.8), 0 28px 70px rgba(0,0,0,.68), 0 0 0 1px rgba(255,220,130,.18), 0 0 44px rgba(207,153,35,.16);
   }
-  video{aspect-ratio:9 / 16; width:min(calc(78vh * 9 / 16), 88vw); height:auto; max-width:100%; max-height:78vh; display:block; margin:0 auto; border-radius:17px; border:0; background:#000; box-shadow:inset 0 0 0 1px rgba(0,0,0,.65)}
+  video{aspect-ratio:16 / 9; width:min(880px, 88vw); height:auto; max-width:100%; max-height:78vh; display:block; margin:0 auto; border-radius:17px; border:0; background:#000; box-shadow:inset 0 0 0 1px rgba(0,0,0,.65)}
   .sound-cta{position:absolute; left:0; right:0; bottom:48px; display:flex; justify-content:center; pointer-events:none; z-index:2}
   .sound-cta button{
     pointer-events:auto; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; letter-spacing:.07em;
@@ -320,14 +320,10 @@ J+gv72sWMr0GK+A+LN9+uxfbF4Lbl/8OfA2mqisXggIAAAAASUVORK5CYII=" alt="God's Estate 
   </header>
 
   <div class="stage">
-    <!-- Same web copy already live on the landing page: soundtrack untouched. -->
-    <video id="film" width="720" height="1280" controls autoplay muted playsinline preload="auto">
-      <source src="videos/mtcs-generator-commercial.mp4" type="video/mp4">
+    <video id="film" width="1280" height="720" controls playsinline preload="none" poster="videos/mtcs-door-video-poster.jpg">
+      <source src="videos/mtcs-door-video.mp4" type="video/mp4">
       Your browser cannot play this video &mdash; <a href="home.html" style="color:#F2C200">enter the site</a> instead.
     </video>
-    <div class="sound-cta" id="soundCta">
-      <button type="button" id="soundBtn">&#128266; Tap for Sound</button>
-    </div>
   </div>
 
   <p class="closing-line">He who leads the stray will be chronicled.</p>
@@ -364,37 +360,5 @@ J+gv72sWMr0GK+A+LN9+uxfbF4Lbl/8OfA2mqisXggIAAAAASUVORK5CYII=" alt="God's Estate 
     <strong>MTCS Inc &mdash; God&rsquo;s Estate</strong> &middot; Servicing Bronx &amp; Westchester, NY &middot; Mon&ndash;Sat 7am&ndash;7pm &middot; Call (844) 412-6827
   </footer>
 
-<script>
-  (function(){
-    var v = document.getElementById('film');
-    var wrap = document.getElementById('soundCta');
-    var btn = document.getElementById('soundBtn');
-    var soundOn = false;
-    v.muted = true;
-    v.defaultMuted = true;
-    v.volume = 0.25;
-    function tryAutoplay(){
-      v.muted = true;
-      v.volume = 0.25;
-      var p = v.play();
-      if (p && p.catch) { p.catch(function(){}); }
-    }
-    v.addEventListener('loadedmetadata', function(){ v.volume = 0.25; tryAutoplay(); });
-    tryAutoplay();
-    btn.addEventListener('click', function(){
-      soundOn = true;
-      v.muted = false;
-      v.defaultMuted = false;
-      v.volume = 0.25;
-      wrap.style.display = 'none';
-      var p = v.play();
-      if (p && p.catch) { p.catch(function(){}); }
-    });
-    v.addEventListener('play', function(){ if (soundOn) { wrap.style.display = 'none'; } });
-    v.addEventListener('pause', function(){
-      if (!soundOn && (v.currentTime === 0 || v.ended)) { wrap.style.display = 'flex'; }
-    });
-  })();
-</script>
 </body>
 </html>
